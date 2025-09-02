@@ -2,17 +2,19 @@ import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
+import CreateRoom from "./components/CreateRoom";
+import { Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import Room from "./pages/Room";
 
 function App() {
   const [count, setCount] = useState(0);
 
   return (
-    <div className="bg-gray-900 text-white min-h-screen flex flex-col items-center justify-center">
-      hellow world
-      <button className="inline-block cursor-pointer rounded-md bg-gray-800 px-4 py-3 text-center text-sm font-semibold uppercase text-white transition duration-200 ease-in-out hover:bg-gray-900">
-        Button
-      </button>
-    </div>
+    <Routes>
+      <Route path="/" element={<Home/>}/>
+      <Route path="/room/:id" element={<Room/>}/>
+    </Routes>
   );
 }
 
